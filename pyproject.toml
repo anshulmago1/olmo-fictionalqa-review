@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olmo-fictionalqa-review"
+version = "0.1.0"
+description = "Review-scheduling experiments for delayed factual retention in OLMo models"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "PyYAML>=6.0",
+    "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "accelerate>=1.5.0",
+    "matplotlib>=3.9.0",
+    "peft>=0.18.0",
+    "transformers==4.57.6",
+]
+dev = [
+    "black>=24.0",
+    "build>=1.2",
+    "isort>=5.13",
+    "mypy>=1.11",
+    "pytest>=8.0",
+    "ruff>=0.9",
+    "types-PyYAML>=6.0",
+    "types-requests>=2.32",
+]
+
+[project.scripts]
+olmo-review = "olmo_core.review_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["olmo_core.review_lab*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+follow_imports = "skip"
+no_implicit_optional = true
